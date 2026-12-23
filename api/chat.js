@@ -81,17 +81,17 @@ export default async function handler(req, res) {
     .map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text.slice(0, 600) }] }));
   if (!contents.length || contents[contents.length - 1].role !== 'user') return res.status(400).json({ error: 'Please type a question.' });
 
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  // Fast, light model first; if this account doesn't have it, fall back to the standard Flash model.
+  const MODELS = process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : ['gemini-flash-lite-latest', 'gemini-flash-latest'];
   // Thinking makes replies slow and can cut them off. Different Gemini versions accept
   // different settings, so try them in order and use the first one the model accepts.
-  const THINK = [{ thinkingLevel: 'minimal' }, { thinkingBudget: 0 }, null];
-  const call = async (think) => {
-    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 25000);
+  const THINK = [{ thinkingBudget: 0 }, { thinkingLevel: 'minimal' }, null];
+  const call = async (model, think) => {
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 15000);
     try {
-      const generationConfig = { temperature: 0.3, maxOutputTokens: 1024 };
+      const generationConfig = { temperature: 0.3, maxOutputTokens: 700 };
       if (think) generationConfig.thinkingConfig = think;
-      const r = await fetch(url, {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST', signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig })
@@ -100,15 +100,20 @@ export default async function handler(req, res) {
     } finally { clearTimeout(timer); }
   };
   try {
-    let r, data;
-    for (const t of THINK) {
-      ({ r, data } = await call(t));
-      if (r.status !== 400) break;
+    let r, data, used;
+    outer: for (const model of MODELS) {
+      for (const t of THINK) {
+        try { ({ r, data } = await call(model, t)); }
+        catch (e) { if (e && e.name === 'AbortError') { r = { ok: false, status: 504 }; data = {}; continue outer; } throw e; }
+        if (r.status !== 400) break;
+      }
+      used = model;
+      if (r.status !== 404) break; // model not available → try the next one
     }
     if (!r.ok) {
-      console.error('Gemini error', r.status, JSON.stringify(data).slice(0, 500));
-      const busy = r.status === 429;
-      return res.status(busy ? 429 : 502).json({ error: busy ? 'MEDUSA is busy right now. Please try again later.' : `MEDUSA could not answer right now (code ${r.status}).` });
+      console.error('Gemini error', used, r.status, JSON.stringify(data).slice(0, 500));
+      const busy = r.status === 429, slow = r.status === 504;
+      return res.status(busy ? 429 : 502).json({ error: busy ? 'MEDUSA is busy right now. Please try again later.' : slow ? 'MEDUSA took too long to answer. Please try again.' : `MEDUSA could not answer right now (code ${r.status}).` });
     }
     const text = ((((data.candidates || [])[0] || {}).content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
     return res.status(200).json({ reply: (text || "I don't have that information. You can email Laiba at laibamannan73@gmail.com.").replace(/\s*[\u2013\u2014]\s*/g, ', ') });
