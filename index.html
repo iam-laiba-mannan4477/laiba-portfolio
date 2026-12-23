@@ -455,7 +455,7 @@ html.ink .hero h1{animation:none;clip-path:inset(0 100% 0 0)}
 .pen.on{opacity:1}
 .pen::after{content:"";position:absolute;left:12px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 12px 4px rgba(200,255,46,.75)}
 /* MEDUSA assistant */
-.mdb{position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 150px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 8px;border-radius:999px;background:#0e0f0b;border:1px solid var(--lime);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(200,255,46,.4)}
+.mdb{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 8px;border-radius:999px;background:#0e0f0b;border:1px solid var(--lime);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(200,255,46,.4)}
 .mdb:hover,.mdb:focus-visible{background:#151810;outline:none}
 .mdb .eye{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#c8ff2e 0 18%,#1a2008 19% 46%,#c8ff2e 47% 52%,#0e0f0b 53%);box-shadow:0 0 14px rgba(200,255,46,.7);animation:mdpulse 2.6s ease-in-out infinite}
 @keyframes mdpulse{50%{box-shadow:0 0 22px rgba(200,255,46,1)}}
@@ -485,7 +485,7 @@ html.ink .hero h1{animation:none;clip-path:inset(0 100% 0 0)}
 .mdn{padding:0 14px 10px;color:#5f636b;font-size:11px;text-align:center}
 .mdt{display:inline-flex;gap:4px}.mdt i{width:6px;height:6px;border-radius:50%;background:#8b8f97;animation:mdty 1s infinite}.mdt i:nth-child(2){animation-delay:.15s}.mdt i:nth-child(3){animation-delay:.3s}
 @keyframes mdty{50%{opacity:.25}}
-@media(max-width:600px){.mdb span.l{display:none}.mdb{padding:8px;right:calc(max(16px,env(safe-area-inset-right,0px)) + 64px)}.mdp{bottom:calc(76px + env(safe-area-inset-bottom,0px));height:min(520px,calc(100svh - 110px))}}
+@media(max-width:600px){.mdb span.l{display:none}.mdb{padding:8px}.mdp{bottom:calc(76px + env(safe-area-inset-bottom,0px));height:min(520px,calc(100svh - 110px))}}
 @media(prefers-reduced-motion:reduce){.mdb .eye,.mdp.open{animation:none}}
 /* research & papers */
 .pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:34px}
@@ -831,7 +831,7 @@ footer{margin-top:40px;color:#5f636b;font-size:13px}
 <form class="mdf" id="mdf"><input id="mdi" type="text" maxlength="500" autocomplete="off" placeholder="Ask about Laiba's work…" aria-label="Your question"><button type="submit" id="mds" aria-label="Send">↑</button></form>
 <div class="mdn">AI answers can be wrong. Check details on the page.</div>
 </section>
-<a class="float" href="#contact"><img src="laiba.png" alt=""><span>Let's talk</span></a>
+
 <div class="cur" id="cur" aria-hidden="true"></div>
 
 <script>
@@ -1199,6 +1199,8 @@ d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('clo
 const b=document.getElementById('mdb'),p=document.getElementById('mdp');
 if(b&&p){const l=document.getElementById('mdl'),f=document.getElementById('mdf'),i=document.getElementById('mdi'),sb=document.getElementById('mds'),q=document.getElementById('mdq');
 const hist=[];let busy=false;
+const esc3=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc3(t).split('\n').map(l=>l.replace(/^\s*(?:[*\-\u2022])\s+/,'\u2022 ').replace(/^#+\s*/,'')).join('\n').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*(?!\*)/g,'$1$2').replace(/\*/g,'');
 const add=(t,c)=>{const d=document.createElement('div');d.className='mdm '+c;d.textContent=t;l.appendChild(d);l.scrollTop=l.scrollHeight;return d};
 add("Hi, I'm MEDUSA, Laiba's AI assistant. Ask me about her projects, research, experience or how to reach her.",'a');
 const open=v=>{p.classList.toggle('open',v);b.setAttribute('aria-expanded',v);if(v)setTimeout(()=>i.focus(),50)};
@@ -1210,7 +1212,7 @@ add(t,'u');hist.push({role:'user',text:t});i.value='';
 const w=add('','a');w.innerHTML='<span class="mdt"><i></i><i></i><i></i></span>';
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)})});
 const d=await r.json().catch(()=>({}));
-if(r.ok&&d.reply){w.textContent=d.reply;hist.push({role:'assistant',text:d.reply})}
+if(r.ok&&d.reply){w.innerHTML=fmt(d.reply);hist.push({role:'assistant',text:d.reply})}
 else{w.textContent=(d&&d.error)||'MEDUSA is offline right now. You can email Laiba at laibamannan73@gmail.com.';w.classList.add('err');hist.pop()}}
 catch(e){w.textContent='MEDUSA is offline right now. You can email Laiba at laibamannan73@gmail.com.';w.classList.add('err');hist.pop()}
 l.scrollTop=l.scrollHeight;busy=false;sb.disabled=false;i.focus()};
