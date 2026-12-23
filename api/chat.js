@@ -81,22 +81,29 @@ export default async function handler(req, res) {
   if (!contents.length || contents[contents.length - 1].role !== 'user') return res.status(400).json({ error: 'Please type a question.' });
 
   const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const call = async (fast) => {
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const generationConfig = { temperature: 0.3, maxOutputTokens: 1024 };
+      // Turn off "thinking": it makes replies slow and eats the token budget (cut-off answers).
+      if (fast) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      const r = await fetch(url, {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig })
+      });
+      return { r, data: await r.json().catch(() => ({})) };
+    } finally { clearTimeout(timer); }
+  };
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 400 }
-      })
-    });
-    const data = await r.json().catch(() => ({}));
+    let { r, data } = await call(true);
+    if (r.status === 400) ({ r, data } = await call(false)); // model that doesn't accept the setting
     if (!r.ok) {
       const busy = r.status === 429;
       return res.status(busy ? 429 : 502).json({ error: busy ? 'MEDUSA is busy right now. Please try again later.' : 'MEDUSA could not answer right now.' });
     }
-    const text = ((((data.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || '').join('').trim();
+    const text = ((((data.candidates || [])[0] || {}).content || {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
     return res.status(200).json({ reply: (text || "I don't have that information. You can email Laiba at laibamannan73@gmail.com.").replace(/\s*[\u2013\u2014]\s*/g, ', ') });
   } catch (e) {
     return res.status(502).json({ error: 'MEDUSA could not answer right now.' });
