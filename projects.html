@@ -146,7 +146,7 @@ function frame(now){
   if(f>=1){hero.h.style.clipPath='none';hero=null}}
  else{
   let w=null;
-  for(const s of st){if(s.done)continue;const v=s.ty+44-scrollY,f=(vh*.86-v)/(vh*.42);
+  for(const s of st){if(s.done)continue;const v=s.ty+44-scrollY;let f=(vh*.86-v)/(vh*.42);const atEnd=scrollY+vh>=root.scrollHeight-4;if(atEnd&&f>0){s.endT=s.endT||now;f=Math.max(f,(now-s.endT)/800)}else s.endT=0;
    if(f>=1){s.done=true;s.p.style.strokeDashoffset=0;s.h.style.clipPath='none';continue}
    if(f>0){w={s,f};break}}
   anim=w;
