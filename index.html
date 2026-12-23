@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Laiba Mannan portfolio</title>
 <meta name="claude:search" content="Dark, cinematic personal portfolio of a DevOps and AI security engineer who builds guardrails for AI agents. Visitors see small versions of her projects floating in 3D while a pinned scroll story changes the headline from BUILD to BREAK to PROVE IT with a growing green progress line, then scroll through an intro, services, featured projects with animated demo films (including a cinematic Tech with Laiba scene where her explainer-video cards and skills orbit a chrome robot holding a phone, with light rings, a moving camera and a robotic welcome soundtrack), an auto-playing screenshot slideshow, research, a career journey, teaching links and contact details. Black ground with huge chrome metallic headlines, her cut-out photo in front of the title, animated demo films for each project with play, pause and voice controls, floating chrome spheres, a lime cursor ring, parallax and tilt effects, and lime accent buttons, like an award-style developer portfolio or online CV.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -450,6 +454,39 @@ html.ink .hero h1{animation:none;clip-path:inset(0 100% 0 0)}
 .pen{position:fixed;left:0;top:0;width:30px;height:150px;z-index:26;pointer-events:none;transform-origin:15px 150px;opacity:0;transition:opacity .35s;filter:drop-shadow(8px 16px 10px rgba(0,0,0,.65));will-change:transform}
 .pen.on{opacity:1}
 .pen::after{content:"";position:absolute;left:12px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 12px 4px rgba(200,255,46,.75)}
+/* MEDUSA assistant */
+.mdb{position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 150px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 8px;border-radius:999px;background:#0e0f0b;border:1px solid var(--lime);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(200,255,46,.4)}
+.mdb:hover,.mdb:focus-visible{background:#151810;outline:none}
+.mdb .eye{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#c8ff2e 0 18%,#1a2008 19% 46%,#c8ff2e 47% 52%,#0e0f0b 53%);box-shadow:0 0 14px rgba(200,255,46,.7);animation:mdpulse 2.6s ease-in-out infinite}
+@keyframes mdpulse{50%{box-shadow:0 0 22px rgba(200,255,46,1)}}
+.mdb .dot{width:8px;height:8px;border-radius:50%;background:#2bd67b;box-shadow:0 0 8px #2bd67b}
+.mdp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:32;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100svh - 120px));display:none;flex-direction:column;background:#0c0d0f;border:1px solid #2b2e33;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(200,255,46,.15);overflow:hidden}
+.mdp.open{display:flex;animation:mdin .3s cubic-bezier(.16,1,.3,1)}
+@keyframes mdin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.mdh{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid #1e2024}
+.mdh .eye{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 45%,#c8ff2e 0 18%,#1a2008 19% 46%,#c8ff2e 47% 52%,#0e0f0b 53%)}
+.mdh b{display:block;font:400 16px "Archivo Black",sans-serif;letter-spacing:.04em;color:#fff}
+.mdh small{display:block;color:var(--mute);font-size:12px}
+.mdh button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid #2b2e33;background:#141518;color:#fff;font-size:18px;cursor:pointer}
+.mdh button:focus-visible{outline:2px solid var(--lime)}
+.mdl{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.mdm{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.mdm.a{align-self:flex-start;background:#15171a;border:1px solid #24262b;color:#d8dade;border-bottom-left-radius:4px}
+.mdm.u{align-self:flex-end;background:#c8ff2e;color:#0b0b0b;font-weight:600;border-bottom-right-radius:4px}
+.mdm.err{border-color:#5a1418;color:#ffb3b6}
+.mdq{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.mdq button{border:1px solid #33363c;background:#111214;color:#c9ccd2;border-radius:999px;padding:6px 10px;font:600 12px Inter,sans-serif;cursor:pointer;min-height:32px}
+.mdq button:hover,.mdq button:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.mdf{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #1e2024}
+.mdf input{flex:1;min-width:0;background:#111214;border:1px solid #2b2e33;border-radius:999px;padding:0 14px;height:44px;color:#fff;font:15px Inter,sans-serif}
+.mdf input:focus{outline:none;border-color:var(--lime)}
+.mdf button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--lime);color:#0b0b0b;font-size:18px;font-weight:800;cursor:pointer}
+.mdf button:disabled{opacity:.5;cursor:default}
+.mdn{padding:0 14px 10px;color:#5f636b;font-size:11px;text-align:center}
+.mdt{display:inline-flex;gap:4px}.mdt i{width:6px;height:6px;border-radius:50%;background:#8b8f97;animation:mdty 1s infinite}.mdt i:nth-child(2){animation-delay:.15s}.mdt i:nth-child(3){animation-delay:.3s}
+@keyframes mdty{50%{opacity:.25}}
+@media(max-width:600px){.mdb span.l{display:none}.mdb{padding:8px;right:calc(max(16px,env(safe-area-inset-right,0px)) + 64px)}.mdp{bottom:calc(76px + env(safe-area-inset-bottom,0px));height:min(520px,calc(100svh - 110px))}}
+@media(prefers-reduced-motion:reduce){.mdb .eye,.mdp.open{animation:none}}
 /* research & papers */
 .pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:34px}
 .pub{position:relative;background:linear-gradient(160deg,#141518,#0d0e10);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);overflow:hidden;transition:border-color .3s,transform .3s}
@@ -786,6 +823,14 @@ footer{margin-top:40px;color:#5f636b;font-size:13px}
 <dialog class="lb" id="lb" aria-label="Certificate"><figure><span class="paper"><img alt="" id="lbimg"></span><figcaption><span><b id="lbcap"></b> · photo of the original certificate</span><button type="button" id="lbx">Close</button></figcaption></figure></dialog>
 <div class="pen" id="pen" aria-hidden="true"><svg viewBox="0 0 30 150" width="30" height="150"><defs><linearGradient id="pgb" x1="0" x2="1"><stop offset="0" stop-color="#4b4e55"/><stop offset=".35" stop-color="#f4f4f5"/><stop offset=".62" stop-color="#9da1a8"/><stop offset="1" stop-color="#232428"/></linearGradient><linearGradient id="pgn" x1="0" x2="1"><stop offset="0" stop-color="#8d9097"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#6c7078"/></linearGradient></defs><rect x="7" y="2" width="16" height="92" rx="7" fill="url(#pgb)"/><rect x="21" y="8" width="3" height="42" rx="1.5" fill="url(#pgn)"/><rect x="7" y="68" width="16" height="5" fill="#c8ff2e"/><path d="M8 94h14l-2 22H10z" fill="#17181b"/><path d="M10 116h10l-5 34z" fill="url(#pgn)"/><path d="M15 125v19" stroke="#2b2d31" stroke-width=".9"/><circle cx="15" cy="124" r="1.3" fill="#2b2d31"/></svg></div>
 <dialog class="vdlg" id="vdlg" aria-label="ICLAP 2023 presentation slides"><figure><video id="vdv" controls playsinline preload="none" poster="iclap_poster.jpg" src="iclap_slides.mp4"></video><figcaption><span><b>ICLAP 2023</b> · my presentation slides</span><button type="button" id="vdx">Close</button></figcaption></figure></dialog>
+<button class="mdb" id="mdb" type="button" aria-haspopup="dialog" aria-controls="mdp" aria-expanded="false"><span class="eye" aria-hidden="true"></span><span class="l">Chat with MEDUSA</span><span class="dot" aria-hidden="true"></span></button>
+<section class="mdp" id="mdp" role="dialog" aria-label="MEDUSA, Laiba's AI assistant">
+<div class="mdh"><span class="eye" aria-hidden="true"></span><div><b>MEDUSA</b><small>Laiba's AI assistant</small></div><button type="button" id="mdx" aria-label="Close chat">×</button></div>
+<div class="mdl" id="mdl" aria-live="polite"></div>
+<div class="mdq" id="mdq"><button type="button">What does Laiba build?</button><button type="button">Tell me about BankGuard</button><button type="button">Her research interests?</button><button type="button">How can I contact her?</button></div>
+<form class="mdf" id="mdf"><input id="mdi" type="text" maxlength="500" autocomplete="off" placeholder="Ask about Laiba's work…" aria-label="Your question"><button type="submit" id="mds" aria-label="Send">↑</button></form>
+<div class="mdn">AI answers can be wrong. Check details on the page.</div>
+</section>
 <a class="float" href="#contact"><img src="laiba.png" alt=""><span>Let's talk</span></a>
 <div class="cur" id="cur" aria-hidden="true"></div>
 
@@ -1149,5 +1194,27 @@ if(d&&b){if(!d.showModal){b.addEventListener('click',()=>{location.href='iclap_s
 b.addEventListener('click',()=>{d.showModal();v.play().catch(()=>{})});
 const close=()=>{v.pause();d.close()};document.getElementById('vdx').addEventListener('click',close);
 d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>v.pause());}}
+}
+{
+const b=document.getElementById('mdb'),p=document.getElementById('mdp');
+if(b&&p){const l=document.getElementById('mdl'),f=document.getElementById('mdf'),i=document.getElementById('mdi'),sb=document.getElementById('mds'),q=document.getElementById('mdq');
+const hist=[];let busy=false;
+const add=(t,c)=>{const d=document.createElement('div');d.className='mdm '+c;d.textContent=t;l.appendChild(d);l.scrollTop=l.scrollHeight;return d};
+add("Hi, I'm MEDUSA, Laiba's AI assistant. Ask me about her projects, research, experience or how to reach her.",'a');
+const open=v=>{p.classList.toggle('open',v);b.setAttribute('aria-expanded',v);if(v)setTimeout(()=>i.focus(),50)};
+b.addEventListener('click',()=>open(!p.classList.contains('open')));
+document.getElementById('mdx').addEventListener('click',()=>{open(false);b.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('open')){open(false);b.focus()}});
+const ask=async t=>{t=t.trim();if(!t||busy)return;busy=true;sb.disabled=true;q.style.display='none';
+add(t,'u');hist.push({role:'user',text:t});i.value='';
+const w=add('','a');w.innerHTML='<span class="mdt"><i></i><i></i><i></i></span>';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)})});
+const d=await r.json().catch(()=>({}));
+if(r.ok&&d.reply){w.textContent=d.reply;hist.push({role:'assistant',text:d.reply})}
+else{w.textContent=(d&&d.error)||'MEDUSA is offline right now. You can email Laiba at laibamannan73@gmail.com.';w.classList.add('err');hist.pop()}}
+catch(e){w.textContent='MEDUSA is offline right now. You can email Laiba at laibamannan73@gmail.com.';w.classList.add('err');hist.pop()}
+l.scrollTop=l.scrollHeight;busy=false;sb.disabled=false;i.focus()};
+f.addEventListener('submit',e=>{e.preventDefault();ask(i.value)});
+q.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>ask(x.textContent)));}
 }
 </script>
